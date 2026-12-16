@@ -228,6 +228,9 @@ body::after{display:none}
     <div class="links">
       <a href="https://github.com/JayedSadiq" target="_blank" rel="noopener">GitHub</a>
       <a href="https://krishicompass.eu.org" target="_blank" rel="noopener">KrishiCompass</a>
+      <a href="https://facebook.com/jayedsadiq" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/jayedsadiq" target="_blank" rel="noopener">Instagram</a>
+      <a href="tel:+8801410070474">01410070474</a>
     </div>
   </div>
 </section>
@@ -347,11 +350,30 @@ function layout(){
   const ox=(W-cell*PX*PC)/2,oy=small?H*.13:H-cell*PR;
   for(const t of dots){t.hx=ox+t.c*cell*PX;t.hy=oy+t.r*cell}
 }
+// hero signature: drawn on the canvas, behind the portrait
+const PATH='M170 185C210 140 300 125 335 135C300 150 300 250 292 360C284 480 262 590 190 610C110 630 45 560 70 500C100 430 230 410 390 335C420 300 455 265 482 270C442 255 400 300 405 335C410 372 458 352 482 285C475 320 470 360 498 357C520 355 540 310 550 280C540 320 535 355 558 355C580 355 598 320 608 285C598 360 585 450 545 478C505 495 510 440 560 400C590 375 620 360 645 340C675 325 690 300 678 292C662 285 645 320 655 345C668 368 700 355 725 330C745 305 775 295 782 305C760 295 730 330 738 350C750 372 785 330 800 270C812 225 822 190 826 180C815 240 785 330 800 352C815 368 845 345 870 320C910 285 992 220 985 182C978 150 930 180 935 220C942 262 1000 275 995 315C988 360 925 368 918 338C918 305 975 335 1000 320C1015 300 1035 278 1062 278C1035 270 1010 305 1018 322C1030 338 1055 310 1064 280C1055 305 1055 325 1072 322C1085 318 1100 285 1124 280C1098 272 1082 310 1092 320C1106 332 1128 295 1140 250C1148 225 1156 200 1162 190C1150 235 1132 305 1146 318C1158 325 1175 300 1188 272C1182 292 1176 315 1188 316C1200 314 1215 275 1238 266C1215 255 1198 290 1208 298C1220 305 1235 280 1242 264C1232 300 1222 350 1214 388C1222 345 1245 310 1262 295C1290 270 1300 282 1315 255C1330 230 1350 215 1365 228C1375 238 1390 200 1408 145';
+const pe=document.createElementNS('http://www.w3.org/2000/svg','path');pe.setAttribute('d',PATH);
+const PL=pe.getTotalLength(),PEN=Array.from({length:901},(_,i)=>pe.getPointAtLength(PL*i/900));
+let SIL;
+function sign(it){
+  const fo=clamp(1-prog*12),p=reduce?1:ease(clamp((it-1.2)/4.5)),n=p*900|0;if(!fo||n<2)return;
+  const sm=W<760,kx=W/1440,ky=sm?kx*1.7:H/800,oy=sm?H*.1:0,X=q=>q.x*kx+mx*8,Y=q=>q.y*ky+oy+my*5;
+  ctx.save();ctx.globalAlpha=fo;ctx.strokeStyle=ctx.fillStyle='#cfcdc8';ctx.lineCap=ctx.lineJoin='round';
+  for(let i=0;i<n;i+=12){ctx.lineWidth=(2.4-1.4*i/900)*(sm?.8:1);ctx.beginPath();ctx.moveTo(X(PEN[i]),Y(PEN[i]));for(let j=i+1;j<=Math.min(i+12,n);j++)ctx.lineTo(X(PEN[j]),Y(PEN[j]));ctx.stroke()}
+  if(n>790){ctx.beginPath();ctx.arc(X({x:1194}),Y({y:250}),1.6,0,7);ctx.fill()}
+  if(p<1){ctx.shadowColor=ctx.fillStyle='#fff';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(X(PEN[n]),Y(PEN[n]),2.5,0,7);ctx.fill()}
+  if(SIL){ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.shadowBlur=0;
+    ctx.drawImage(SIL,(W-cell*PX*PC)/2+mx*14,(sm?H*.13:H-cell*PR)+my*8,cell*PX*PC,cell*PR)}
+  ctx.restore();
+}
 const im=new Image();
 im.onload=()=>{
   PC=im.width;PR=im.height;
   const c=document.createElement('canvas');c.width=PC;c.height=PR;const g=c.getContext('2d');g.drawImage(im,0,0);
   const d=g.getImageData(0,0,PC,PR).data;
+  const m=g.createImageData(PC,PR);
+  for(let r=0;r<PR;r++){let a=PC,b=-1;for(let q=0;q<PC;q++)if(d[(r*PC+q)*4]>13){a=Math.min(a,q);b=q}for(let q=a;q<=b;q++)m.data[(r*PC+q)*4+3]=255}
+  SIL=document.createElement('canvas');SIL.width=PC;SIL.height=PR;SIL.getContext('2d').putImageData(m,0,0);
   for(let r=0;r<PR;r++)for(let q=0;q<PC;q++){
     const T=d[(r*PC+q)*4];if(T<6)continue;
     const k=(T-6)/249,sp=k>.5&&Math.random()<.16;
@@ -393,6 +415,7 @@ function frame(now){
   if(prog!==tgt){prog+=(tgt-prog)*.085;if(Math.abs(tgt-prog)<2e-4)prog=tgt;ui()}
   const it=reduce?9:(now-t0)/1000,cam=prog*3+(reduce?0:now*.000008),R=90;
   ctx.clearRect(0,0,W,H);
+  sign(it);
   trail=trail.filter(p=>now-p.t<2200).slice(-170);
   if(trail.length>3){ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#d8d5ce';const fo=clamp(1-prog*12);
     for(let i=2;i<trail.length;i++){const p=trail[i],q=trail[i-1],r=trail[i-2],age=1-(now-p.t)/2200;
