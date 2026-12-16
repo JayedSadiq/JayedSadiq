@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayed Sadiq – Veterinary student and developer</title>
+<meta name="description" content="Jayed Hasan Sadik is a DVM student at Bangladesh Agricultural University and the founder of KrishiCompass, a free agriculture and study hub.">
+<link rel="canonical" href="https://jayedsadiq.me/">
+<meta property="og:title" content="Jayed Sadiq">
+<meta property="og:description" content="DVM student at BAU. Founder of KrishiCompass. Builds free tools for students and farmers.">
+<meta property="og:image" content="https://jayedsadiq.me/assets/og.jpg">
+<meta property="og:url" content="https://jayedsadiq.me/">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Bengali:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jayed Hasan Sadik","alternateName":"Jayed Sadiq","url":"https://jayedsadiq.me","alumniOf":"Bangladesh Agricultural University","jobTitle":"Student, Doctor of Veterinary Medicine","sameAs":["https://github.com/JayedSadiq","https://krishicompass.eu.org"]}</script>
+<style>
+:root{--bg:#000;--fg:#efece6;--mute:#8d8a83;--line:#232220;--pink:#ff3d9a;--serif:"Instrument Serif","Times New Roman",serif;--sans:"Hanken Grotesk","Noto Sans Bengali",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+.bn{font-family:"Noto Sans Bengali",var(--sans)}
+
+/* fixed header */
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,3vw,40px);mix-blend-mode:difference;pointer-events:none}
+header a{pointer-events:auto}
+.mark{font:italic 1.9rem/1 var(--serif)}
+header nav{display:flex;gap:22px;font-size:.9rem}
+header nav a:hover{color:var(--pink)}
+
+/* hero */
+.hero{height:260vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.meta{position:absolute;top:84px;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;font-size:.82rem;line-height:1.45;max-width:1100px;margin-inline:auto 0;padding-left:15%}
+.meta span{display:block;color:var(--mute)}
+.intro{position:absolute;left:clamp(18px,3vw,40px);bottom:calc(clamp(3.2rem,15.5vw,15.5rem) + 14vh);max-width:34ch;font-size:.95rem;color:var(--fg)}
+.name{position:absolute;left:clamp(14px,2.4vw,34px);bottom:3vh;font:italic 400 clamp(3.2rem,15.5vw,15.5rem)/.9 var(--serif);letter-spacing:-.03em;white-space:nowrap;will-change:transform,opacity}
+.explore{position:absolute;right:clamp(18px,3vw,40px);bottom:calc(3vh + 1.2rem);display:flex;gap:10px;align-items:center;border:1px solid #3a3835;border-radius:99px;padding:9px 18px;background:rgba(0,0,0,.5);color:var(--fg);font:inherit;font-size:.85rem;cursor:pointer;backdrop-filter:blur(6px)}
+.explore:hover{border-color:var(--pink)}
+.tag{position:absolute;pointer-events:none;font-size:.78rem;color:var(--mute)}
+
+/* sections */
+main section{padding:clamp(72px,12vw,150px) clamp(18px,3vw,40px);border-top:1px solid var(--line)}
+.wrap{max-width:1180px;margin:auto}
+h2{font:italic 400 clamp(2.4rem,6vw,5rem)/1 var(--serif);letter-spacing:-.02em;margin-bottom:clamp(28px,5vw,56px)}
+.rows{list-style:none;padding:0}
+.rows li{border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:24px;align-items:baseline;width:100%;padding:24px 4px;cursor:pointer}
+.rows button:focus-visible{outline:2px solid var(--pink)}
+.rows .t{font:italic 400 clamp(1.6rem,3vw,2.5rem)/1.1 var(--serif);transition:color .2s,transform .25s}
+.rows .d{color:var(--mute);font-size:.95rem}
+.rows .k{font-size:.82rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.rows button:hover .t{color:var(--pink);transform:translateX(8px)}
+@media(max-width:760px){.rows button{grid-template-columns:1fr;gap:6px}.rows .k{justify-self:start;margin-top:6px}.meta{grid-template-columns:1fr 1fr;padding-left:0;top:72px}.meta div:nth-child(3){display:none}.intro{bottom:calc(clamp(3.2rem,15.5vw,15.5rem) + 12vh)}header nav{gap:14px}.explore{display:none}}
+
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,90px);align-items:start}
+.about figure img{width:100%;height:auto;display:block;border-radius:4px;filter:saturate(1.05)}
+.about figcaption{font-size:.82rem;color:var(--mute);margin-top:10px}
+.about p{max-width:60ch;margin-bottom:1.1em;color:#d6d3cc}
+.about p.lead{font:400 clamp(1.4rem,2.4vw,2rem)/1.35 var(--serif);color:var(--fg)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 28px;margin-top:34px;font-size:.92rem;border-top:1px solid var(--line);padding-top:22px}
+dt{color:var(--mute)}
+@media(max-width:820px){.about{grid-template-columns:1fr}.about figure{max-width:420px}}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:34px 40px}
+.skills h3{font:italic 400 1.6rem/1.1 var(--serif);margin-bottom:10px}
+.skills p{color:var(--mute);font-size:.95rem;max-width:34ch}
+
+.contact a.big{display:inline-block;font:italic 400 clamp(2rem,8vw,6.5rem)/1.05 var(--serif);letter-spacing:-.02em;border-bottom:2px solid var(--line);transition:color .2s,border-color .2s;word-break:break-all}
+.contact a.big:hover{color:var(--pink);border-color:var(--pink)}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px}
+.links a{color:var(--mute);border-bottom:1px solid var(--line)}
+.links a:hover{color:var(--fg);border-color:var(--pink)}
+footer{padding:28px clamp(18px,3vw,40px);color:var(--mute);font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+
+/* project dialog */
+dialog{margin:auto;width:min(680px,calc(100vw - 28px));max-height:86vh;overflow:auto;background:#0d0d0c;color:var(--fg);border:1px solid #2b2926;border-radius:14px;padding:clamp(22px,4vw,40px)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+dialog[open]{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+dialog h3{font:italic 400 clamp(2rem,5vw,3rem)/1.05 var(--serif);margin:6px 0 12px}
+dialog .k{color:var(--mute);font-size:.85rem}
+dialog p{color:#d6d3cc;margin-bottom:14px}
+dialog ul{padding-left:1.1em;color:var(--mute);margin-bottom:22px}
+dialog li{margin-bottom:4px}
+.dbar{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.btn{font:inherit;font-size:.88rem;border:1px solid #3a3835;background:none;color:var(--fg);border-radius:99px;padding:8px 18px;cursor:pointer;display:inline-block}
+.btn:hover{border-color:var(--pink)}
+.btn.solid{background:var(--fg);color:#000;border-color:var(--fg)}
+.btn.solid:hover{background:var(--pink);border-color:var(--pink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}.rows button:hover .t{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="#top" aria-label="Jayed Sadiq, back to top">JS</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="stick">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="meta">
+      <div><span>Currently</span>Veterinary student, Bangladesh Agricultural University</div>
+      <div><span>Based in</span>Mymensingh, Bangladesh (<time id="clock">--:--</time>)</div>
+      <div><span>Building</span><a href="https://krishicompass.eu.org" target="_blank" rel="noopener">KrishiCompass</a></div>
+    </div>
+    <p class="intro">I study veterinary medicine and build free tools for students and farmers. Founder of KrishiCompass. Scroll to fly through them.</p>
+    <h1 class="name" id="name">Jayed Sadiq</h1>
+    <button class="explore" id="explore" type="button">Explore the work <span aria-hidden="true">↓</span></button>
+  </div>
+</section>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <ul class="rows" id="rows"></ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What I use</h2>
+    <div class="skills">
+      <div><h3>Web</h3><p>HTML, CSS, JavaScript, Node.js, Supabase, Cloudflare Workers and GitHub Pages, with sitemaps and SEO metadata.</p></div>
+      <div><h3>Firmware</h3><p>ESP32-C5 and ESP8266 in PlatformIO and Arduino, including dual-band Wi-Fi and Bluetooth work.</p></div>
+      <div><h3>Design</h3><p>Photoshop, Illustrator and PowerPoint for covers, labels, posters and study guides.</p></div>
+      <div><h3>Study</h3><p>Anatomy and histology sketched by hand, large PDFs split into small modules, ten years of past questions solved.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <figure>
+      <img src="assets/jayed.jpg" alt="Jayed standing under a flowering bougainvillea on the BAU campus, wearing a university ID lanyard" width="1000" height="1348" loading="lazy">
+      <figcaption>On campus at BAU, Mymensingh</figcaption>
+    </figure>
+    <div>
+      <p class="lead">I'm Md. Jayed Hasan Sadik <span class="bn">(মো. জায়েদ হাসান সাদিক)</span>, a first-year Doctor of Veterinary Medicine student from Sherpur.</p>
+      <p>I started KrishiCompass because the notes, calculators and past questions students keep asking for should be free and in one place. I use it to build what I'm learning: bilingual study guides, farm calculators and student utilities.</p>
+      <p>My goal is to finish near the top of my batch and teach at BAU one day. Away from the screen I play chess and cricket, and photograph paddy fields and the night sky.</p>
+      <dl>
+        <dt>Studying</dt><dd>DVM, 65th batch, Bangladesh Agricultural University</dd>
+        <dt>College</dt><dd>HSC 2025, Shaheed Syed Nazrul Islam College, Mymensingh</dd>
+        <dt>School</dt><dd>Sherpur Govt. Victoria Academy</dd>
+        <dt>Lives</dt><dd>Fazlul Huq Hall, BAU</dd>
+        <dt>Languages</dt><dd>Bangla, English</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <a class="big" href="mailto:jayedsadiq5@gmail.com">jayedsadiq5@gmail.com</a>
+    <div class="links">
+      <a href="https://github.com/JayedSadiq" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://krishicompass.eu.org" target="_blank" rel="noopener">KrishiCompass</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>© <span id="yr">2026</span> Jayed Hasan Sadik</span><span>Mymensingh, Bangladesh</span></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="k" id="dk"></div>
+  <h3 id="dt"></h3>
+  <p id="dp"></p>
+  <ul id="dl"></ul>
+  <div class="dbar"><button class="btn" id="dc" type="button">Close</button><a class="btn solid" id="da" target="_blank" rel="noopener" hidden>Visit</a></div>
+</dialog>
+
+<script>
+const PROJECTS=[
+ {t:"KrishiCompass",d:"A free agriculture, fisheries and livestock portal with a study hub for BAU students.",k:"Web platform",
+  p:"A community and resource site for BAU students and farmers. I built and run it as founder and admin.",
+  l:["Community forum and BAU E-Diary directory","Academic archives and study guides","Google sign-in, Supabase backend, GitHub Pages hosting"],u:"https://krishicompass.eu.org",ul:"Visit KrishiCompass"},
+ {t:"Semester series",d:"Bilingual DVM study guides with ten years of solved questions.",k:"Study guides",
+  p:"Level 1, Semester 1 guides and question banks compiled, formatted and designed as PDFs.",
+  l:["Basic and Circulatory Physiology (VPHY-1101)","Veterinary Anatomy (VAH-1101)","Animal Science question bank"]},
+ {t:"Student toolkit",d:"CGPA, credits, CV, cover pages and budgets in one place.",k:"Tools",
+  p:"Small utilities for the problems students hit every semester.",
+  l:["CGPA calculator and credit tracker","Assignment cover page generator","Practical notebook cover builder","CV builder and student budget planner"]},
+ {t:"Farm and vet calculators",d:"Feed, water quality, species and disease references.",k:"Tools",
+  p:"Practical references for farmers and veterinary students.",
+  l:["Feed calculator","Water quality analyzer","Species dictionary and diseases guide","Weather tracker, pest alerts and agri unit converter"]},
+ {t:"United Halls of BAU",d:"One Facebook page for all 15 residential halls.",k:"Community",
+  p:"Created in August 2026 to represent every residential hall at Bangladesh Agricultural University in one place.",l:[]},
+ {t:"ESP32 firmware",d:"Dual-band Wi-Fi and Bluetooth experiments on ESP32-C5.",k:"Hardware",
+  p:"Hands-on firmware work with ESP32 and ESP8266 boards, including the BlueFi Compass project.",
+  l:["ESP32-C5 (dual-band Wi-Fi, Bluetooth)","PlatformIO and Arduino Core 3.x"]}
+];
+const rows=document.getElementById('rows'),dlg=document.getElementById('dlg');
+PROJECTS.forEach((p,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML=`<button type="button" data-i="${i}"><span class="t">${p.t}</span><span class="d">${p.d}</span><span class="k">${p.k}</span></button>`;
+  rows.appendChild(li);
+});
+rows.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const p=PROJECTS[b.dataset.i];
+  dk.textContent=p.k;dt.textContent=p.t;dp.textContent=p.p;
+  dl.innerHTML=p.l.map(x=>`<li>${x}</li>`).join('');dl.hidden=!p.l.length;
+  da.hidden=!p.u;if(p.u){da.href=p.u;da.textContent=p.ul}
+  dlg.showModal();
+});
+dc.onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* clock */
+const clock=document.getElementById('clock');
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit'});
+(function tick(){clock.textContent=fmt.format(new Date());setTimeout(tick,20000)})();
+
+/* hero: fly through the tools */
+const cv=document.getElementById('field'),ctx=cv.getContext('2d'),hero=document.querySelector('.hero'),nameEl=document.getElementById('name');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,prog=0,mx=0,my=0,tx=0,ty=0,t0=performance.now();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const cols=['#ffffff','#cfd6ff','#ffd1e8','#bfe9d6','#ffffff','#ffffff'];
+const P=Array.from({length:850},()=>({x:rnd(-1,1),y:rnd(-1,1),z:Math.random(),w:rnd(1,2.2),h:rnd(.7,1.4),c:cols[Math.random()*cols.length|0]}));
+const LABELS=['CGPA calculator','Feed calculator','Water quality','Species dictionary','Diseases guide','Weather tracker','Pest alert','Agri unit converter','Credit tracker','CV builder','Budget planner','Cover page maker','Physiology','Anatomy','Animal science','E-Diary directory','Community forum'];
+const T=LABELS.map((l,i)=>({l,x:rnd(-.9,.9),y:rnd(-.7,.7),z:(i+Math.random())/LABELS.length,pink:i%6===0}));
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+function onScroll(){const r=hero.offsetHeight-innerHeight;prog=Math.min(1,Math.max(0,scrollY/r));
+  nameEl.style.transform=`translateY(${prog*-14}vh) scale(${1-prog*.12})`;nameEl.style.transformOrigin='left bottom';
+  nameEl.style.opacity=Math.max(0,1-prog*1.7);
+  document.querySelector('.intro').style.opacity=Math.max(0,1-prog*2.2);
+  document.querySelector('.meta').style.opacity=Math.max(0,1-prog*2.2);
+  document.getElementById('explore').style.opacity=Math.max(0,1-prog*3);
+  cv.style.opacity=prog>.82?Math.max(0,1-(prog-.82)/.18):1;}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+document.getElementById('explore').onclick=()=>document.getElementById('work').scrollIntoView({behavior:reduce?'auto':'smooth'});
+
+function project(p,cam){
+  const d=((p.z-cam)%1+1)%1,f=1/(d+.14);
+  return {d,f,x:W/2+(p.x*W*.55-mx*W*.25)*f*.62,y:H/2+(p.y*H*.55-my*H*.25)*f*.62,a:Math.min(1,(1-d)*4)*Math.min(1,d*14)};
+}
+function frame(now){
+  mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+  const cam=prog*1.6+(reduce?0:(now-t0)/1000*.012);
+  ctx.clearRect(0,0,W,H);
+  for(const p of P){
+    const s=project(p,cam);if(s.a<=.02)continue;
+    ctx.globalAlpha=s.a*.9;ctx.fillStyle=p.c;
+    ctx.fillRect(s.x,s.y,p.w*s.f*.9,p.h*s.f*.9*.7);
+  }
+  for(const t of T){
+    const s=project(t,cam);if(s.a<=.02||s.f<1.6)continue;
+    const w=s.f*22+30,h=s.f*9+14;
+    ctx.globalAlpha=s.a;
+    ctx.fillStyle=t.pink?'#ff3d9a':'#efece6';
+    ctx.beginPath();ctx.roundRect(s.x-w/2,s.y-h/2,w,h,Math.min(10,h/4));ctx.fill();
+    ctx.fillStyle='#000';ctx.font=`500 ${Math.max(10,h*.42)}px "Hanken Grotesk",system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(t.l,s.x,s.y+1,w-14);
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
