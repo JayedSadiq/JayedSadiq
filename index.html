@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jayed Sadiq – Veterinary student and developer</title>
-<meta name="description" content="Jayed Hasan Sadik is a DVM student at Bangladesh Agricultural University and the founder of KrishiCompass, a free agriculture and study hub.">
+<meta name="description" content="Jayed Hasan Sadik is a DVM student at Bangladesh Agricultural University, founder of KrishiCompass, and a web, embedded hardware and cybersecurity enthusiast.">
 <link rel="canonical" href="https://jayedsadiq.me/">
 <meta property="og:title" content="Jayed Sadiq">
 <meta property="og:description" content="DVM student at BAU. Founder of KrishiCompass. Builds free tools for students and farmers.">
@@ -67,7 +67,7 @@ h2{font:italic 400 clamp(2.4rem,6vw,5rem)/1 var(--serif);letter-spacing:-.02em;m
 .rows .d{color:var(--mute);font-size:.95rem}
 .rows .k{font-size:.82rem;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 12px}
 .rows button:hover .t{color:var(--pink);transform:translateX(8px)}
-@media(max-width:760px){.rows button{grid-template-columns:1fr;gap:6px}.rows .k{justify-self:start;margin-top:6px}.meta{grid-template-columns:1fr 1fr;padding-left:0;top:72px}.meta div:nth-child(3){display:none}.intro{bottom:calc(clamp(3.2rem,15.5vw,15.5rem) + 12vh)}header nav{gap:14px}.explore{display:none}}
+@media(max-width:760px){.rows button{grid-template-columns:1fr;gap:6px}.rows .k{justify-self:start;margin-top:6px}.meta{grid-template-columns:1fr 1fr;padding-left:0;top:72px}.meta div:nth-child(3){display:none}.intro{bottom:calc(clamp(3.2rem,15.5vw,15.5rem) + 12vh)}header nav{gap:11px;font-size:.82rem}.explore{display:none}}
 
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,90px);align-items:start}
 .about figure img{width:100%;height:auto;display:block;border-radius:4px;filter:saturate(1.05)}
@@ -129,7 +129,7 @@ dialog::backdrop{background:#0006;backdrop-filter:blur(2px)}
 #dimg{width:100%;max-height:44vh;object-fit:cover;border-radius:8px;margin-bottom:20px;flex:none}
 #dimg[hidden]{display:none}
 .dbar{margin-top:auto}
-@media(max-width:760px){header{display:flex;flex-wrap:wrap}header .meta{display:none}#hud #count{display:none}}
+@media(max-width:760px){header{display:flex;flex-wrap:wrap;column-gap:12px}header .meta{display:none}#hud #count{display:none}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 
 /* premium layer */
@@ -167,13 +167,13 @@ body::after{display:none}
       <div><span>Based in</span>Mymensingh, Bangladesh (<time id="clock">--:--</time>)</div>
       <div><span>Building</span><a href="https://krishicompass.eu.org" target="_blank" rel="noopener">KrishiCompass</a></div>
     </div>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#security">Security</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <section class="hero" id="top">
   <div class="stick">
     <canvas id="field" aria-hidden="true"></canvas>
-    <p class="intro">I study veterinary medicine and build free tools for students and farmers. Founder of KrishiCompass. Scroll to fly through my world.</p>
+    <p class="intro">I study veterinary medicine, build free tools for students and farmers, and tinker with hardware and security. Founder of KrishiCompass. Scroll to fly through my world.</p>
     <h1 class="name" id="name">Jayed Sadiq</h1>
     <div id="hud"><div><b id="num"></b><p><span id="cname"></span><small id="csub"></small></p></div><div><small id="count"></small><button class="btn solid" id="home" type="button">Back to home</button></div></div>
     <button class="explore" id="explore" type="button">Explore my world <span aria-hidden="true">↓</span></button>
@@ -192,10 +192,22 @@ body::after{display:none}
   <div class="wrap">
     <h2>What I use</h2>
     <div class="skills">
-      <div><h3>Web</h3><p>HTML, CSS, JavaScript, Node.js, Supabase, Cloudflare Workers and GitHub Pages, with sitemaps and SEO metadata.</p></div>
-      <div><h3>Firmware</h3><p>ESP32-C5 and ESP8266 in PlatformIO and Arduino, including dual-band Wi-Fi and Bluetooth work.</p></div>
+      <div><h3>Web and backend</h3><p>HTML, CSS, JavaScript, Node.js, Python, Supabase, Cloudflare Workers, GitHub Pages, Google OAuth, SEO and static site architecture.</p></div>
+      <div><h3>Embedded and IoT</h3><p>ESP32-C5-N16R8 and ESP8266 with PlatformIO and Arduino Core 3.x: Li-Fi, dual-band Wi-Fi and Bluetooth firmware (BlueFi Compass), portable router bridging and telemetry.</p></div>
       <div><h3>Design</h3><p>Photoshop, Illustrator and PowerPoint for covers, labels, posters and study guides.</p></div>
-      <div><h3>Study</h3><p>Anatomy and histology sketched by hand, large PDFs split into small modules, ten years of past questions solved.</p></div>
+      <div><h3>Tools</h3><p>MS Excel, PowerPoint, VS Code, GitHub Desktop and Google Colab.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Security, since 2017</h2>
+    <div class="skills">
+      <div><h3>Wireless and RF</h3><p>Monitor mode adapters, packet injection, 802.11 management frames, Wi-Fi deauthers and WPS protocol testing.</p></div>
+      <div><h3>Mobile and apps</h3><p>Android rooting, system permissions, SSL pinning and security bypass, client-side versus server-side validation analysis.</p></div>
+      <div><h3>Web and OS</h3><p>HTTP/HTTPS interception with Burp Suite, Kali Linux toolkits, scripting and automation.</p></div>
+      <div><h3>Early curiosity</h3><p>Started in class 5 with game modding, messaging rate limits and bot making.</p></div>
     </div>
   </div>
 </section>
@@ -207,14 +219,14 @@ body::after{display:none}
       <figcaption>On campus at BAU, Mymensingh</figcaption>
     </figure>
     <div>
-      <p class="lead">I'm Md. Jayed Hasan Sadik <span class="bn">(মো. জায়েদ হাসান সাদিক)</span>, a first-year Doctor of Veterinary Medicine student from Sherpur.</p>
+      <p class="lead">I'm Md. Jayed Hasan Sadik <span class="bn">(মো. জায়েদ হাসান সাদিক)</span>, a first-year Doctor of Veterinary Medicine student from Sherpur Sadar, Sherpur.</p>
       <p>I started KrishiCompass because the notes, calculators and past questions students keep asking for should be free and in one place. I use it to build what I'm learning: bilingual study guides, farm calculators and student utilities.</p>
-      <p>My goal is to finish near the top of my batch and teach at BAU one day. Away from the screen I play chess and cricket, and photograph paddy fields and the night sky.</p>
+      <p>Away from study and code, I make photos and reels of nature, rural landscapes and the BAU campus, and play Clash of Clans, 8 Ball Pool and Free Fire.</p>
       <dl>
-        <dt>Studying</dt><dd>DVM, 65th batch, Bangladesh Agricultural University</dd>
-        <dt>College</dt><dd>HSC 2025, Shaheed Syed Nazrul Islam College, Mymensingh</dd>
-        <dt>School</dt><dd>Sherpur Govt. Victoria Academy</dd>
-        <dt>Lives</dt><dd>Fazlul Huq Hall, BAU</dd>
+        <dt>Studying</dt><dd>DVM, Level 1 Semester 2, 65th batch (2025–2026), Bangladesh Agricultural University</dd>
+        <dt>College</dt><dd>HSC 2025 (Science, GPA 4.83), Shahid Syed Nazrul Islam College, Mymensingh</dd>
+        <dt>School</dt><dd>SSC (Science, Golden A+), Sherpur Govt. Victoria Academy</dd>
+        <dt>Lives</dt><dd>Fazlul Haque Hall, BAU</dd>
         <dt>Languages</dt><dd>Bangla, English</dd>
       </dl>
     </div>
@@ -230,6 +242,7 @@ body::after{display:none}
       <a href="https://krishicompass.eu.org" target="_blank" rel="noopener">KrishiCompass</a>
       <a href="https://facebook.com/jayedsadiq" target="_blank" rel="noopener">Facebook</a>
       <a href="https://instagram.com/jayedsadiq" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://t.me/jayedsadiq" target="_blank" rel="noopener">Telegram</a>
       <a href="tel:+8801410070474">01410070474</a>
     </div>
   </div>
@@ -250,23 +263,15 @@ body::after{display:none}
 
 <script>
 const PROJECTS=[
- {t:"KrishiCompass",d:"A free agriculture, fisheries and livestock portal with a study hub for BAU students.",k:"Web platform",
-  p:"A community and resource site for BAU students and farmers. I built and run it as founder and admin.",
-  l:["Community forum and BAU E-Diary directory","Academic archives and study guides","Google sign-in, Supabase backend, GitHub Pages hosting"],u:"https://krishicompass.eu.org",ul:"Visit KrishiCompass"},
- {t:"Semester series",d:"Bilingual DVM study guides with ten years of solved questions.",k:"Study guides",
-  p:"Level 1, Semester 1 guides and question banks compiled, formatted and designed as PDFs.",
-  l:["Basic and Circulatory Physiology (VPHY-1101)","Veterinary Anatomy (VAH-1101)","Animal Science question bank"]},
- {t:"Student toolkit",d:"CGPA, credits, CV, cover pages and budgets in one place.",k:"Tools",
-  p:"Small utilities for the problems students hit every semester.",
-  l:["CGPA calculator and credit tracker","Assignment cover page generator","Practical notebook cover builder","CV builder and student budget planner"]},
- {t:"Farm and vet calculators",d:"Feed, water quality, species and disease references.",k:"Tools",
-  p:"Practical references for farmers and veterinary students.",
-  l:["Feed calculator","Water quality analyzer","Species dictionary and diseases guide","Weather tracker, pest alerts and agri unit converter"]},
- {t:"United Halls of BAU",d:"One Facebook page for all 15 residential halls.",k:"Community",
-  p:"Created in August 2026 to represent every residential hall at Bangladesh Agricultural University in one place.",l:[]},
- {t:"ESP32 firmware",d:"Dual-band Wi-Fi and Bluetooth experiments on ESP32-C5.",k:"Hardware",
-  p:"Hands-on firmware work with ESP32 and ESP8266 boards, including the BlueFi Compass project.",
-  l:["ESP32-C5 (dual-band Wi-Fi, Bluetooth)","PlatformIO and Arduino Core 3.x"]}
+ {t:"KrishiCompass",d:"An online portal for agricultural universities in Bangladesh, with study, student and farmer tools.",k:"Web platform",
+  p:"I am the founder, admin and CEO. It brings bilingual academic resources and practical tools together in one place.",
+  l:["Community forum and BAU E-Diary directory","Bilingual DVM study guides with ten years of solved questions","Student toolkit: CGPA and credit tracker, CV, cover pages and budget planner","Farm and vet calculators: feed, water quality, species and disease references","Weather tracker, pest alerts and agri unit converter","Google sign-in, Supabase backend, GitHub Pages hosting"],u:"https://krishicompass.eu.org",ul:"Visit KrishiCompass"},
+ {t:"Community and campus work",d:"KrishiCompass Community, student rosters and BAU directories.",k:"Community",
+  p:"Work for students around campus.",
+  l:["Founder of the KrishiCompass Community","Compiled merit-ranked student rosters","Built structured BAU student directories"]},
+ {t:"ESP32 and IoT",d:"Li-Fi, dual-band Wi-Fi and Bluetooth firmware, router bridging.",k:"Hardware",
+  p:"Hands-on firmware work with ESP32 and ESP8266 boards.",
+  l:["Li-Fi (Light Fidelity)","BlueFi Compass: dual-band Wi-Fi and Bluetooth firmware","Portable router bridging and telemetry setups","ESP32-C5-N16R8 and ESP8266 with PlatformIO and Arduino Core 3.x"]}
 ];
 const rows=document.getElementById('rows'),dlg=document.getElementById('dlg');
 PROJECTS.forEach((p,i)=>{
@@ -301,13 +306,13 @@ const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),easeOut=t=>1-Math.pow(1-t,3);
 const CARDS=[
  ['KrishiCompass','Founder','I started it so that notes, calculators and past questions would be free and in one place.','#f2e14c','#17150a','compass','assets/work-krishicompass.jpg'],
- ['Veterinary medicine','DVM, 65th batch, BAU','A first-year Doctor of Veterinary Medicine student, sketching anatomy and histology by hand.','#e9e4da','#141311','rings','assets/work-study.jpg'],
+ ['Veterinary medicine','DVM, 65th batch, BAU','A first-year Doctor of Veterinary Medicine student at Bangladesh Agricultural University.','#e9e4da','#141311','rings','assets/work-study.jpg'],
  ['From Sherpur','Where it began','I grew up in Sherpur and went to Sherpur Govt. Victoria Academy.','#1f6b45','#eef5e8','field'],
- ['On campus','Mymensingh','I live in Fazlul Huq Hall at Bangladesh Agricultural University.','#222','#fff','photo'],
- ['Night sky','Through my lens','Away from the screen I photograph paddy fields and the night sky.','#14204a','#e8ecff','stars'],
- ['Chess','Quiet hours','Chess is how I like to slow down and think.','#d9d4ca','#111','chess'],
- ['Cricket','Open air','And cricket is how I get away from the desk.','#b3202e','#fff4ec','ball'],
- ['One day, a teacher','The goal','Finish near the top of my batch and teach at BAU one day.','#3b2a6b','#f3edff','sun']
+ ['On campus','Mymensingh','I live in Fazlul Haque Hall at Bangladesh Agricultural University.','#222','#fff','photo'],
+ ['Photography','Through my lens','I make photos and reels of nature, rural landscapes and the BAU campus.','#14204a','#e8ecff','stars'],
+ ['Cybersecurity','Since 2017','It began in class 5 out of deep technical curiosity: wireless, Android and web security.','#0f2a1d','#d6ffe4','rings'],
+ ['Hardware','ESP32 and IoT','Li-Fi, dual-band Wi-Fi and Bluetooth firmware, and portable router setups.','#d9d4ca','#111','chess'],
+ ['Web','Full stack','I build lightweight web tools with clean, minimal interfaces.','#3b2a6b','#f3edff','sun']
 ];
 const photo=new Image(),IM={};
 function art(c){
