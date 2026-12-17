@@ -162,6 +162,22 @@ body::after{display:none}
 .about figure img{aspect-ratio:4/5;object-fit:cover;object-position:50% 24%;border-radius:2px;filter:grayscale(.12) contrast(1.04) brightness(.96)}
 .intro{max-width:36ch;font-size:1rem;line-height:1.55}
 @media(max-width:760px){.intro{bottom:calc(15.8vw + 7vh);font-size:.92rem;max-width:32ch}}
+/* anonymous message */
+.anon{margin-top:clamp(48px,8vw,96px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line);max-width:640px}
+.anon h3{font:italic 400 clamp(1.8rem,3.6vw,2.7rem)/1.1 var(--serif);letter-spacing:-.01em;margin-bottom:8px}
+.anon-note{color:var(--mute);font-size:.95rem;margin-bottom:20px}
+.anon textarea{display:block;width:100%;min-height:130px;resize:vertical;background:transparent;color:var(--fg);font:inherit;font-size:1rem;line-height:1.55;border:1px solid #302e2b;border-radius:12px;padding:14px 16px;transition:border-color .2s}
+.anon textarea::placeholder{color:#6f6c66}
+.anon textarea:hover{border-color:#3a3835}
+.anon textarea:focus{outline:none;border-color:var(--pink)}
+.anon-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px}
+.anon-bar span{font-size:.8rem;color:var(--mute)}
+.anon .btn:disabled{opacity:.55;cursor:not-allowed}
+#anonStatus{min-height:1.5em;margin-top:12px;font-size:.9rem}
+#anonStatus.ok{color:#a8eccb}
+#anonStatus.err{color:#ffc2dc}
+.anon .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -257,6 +273,18 @@ body::after{display:none}
       <a href="https://t.me/jayedsadiq" target="_blank" rel="noopener">Telegram</a>
       <a href="tel:+8801410070474">01410070474</a>
     </div>
+
+    <div class="anon" id="anon">
+      <h3>Send an anonymous message</h3>
+      <p class="anon-note">No name, no email, nothing to sign in. Write what you want to say and it reaches me privately.</p>
+      <form id="anonForm" novalidate>
+        <label class="sr" for="anonMsg">Your message</label>
+        <textarea id="anonMsg" name="message" maxlength="1500" placeholder="Write your message here..." required></textarea>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="anon-bar"><span id="anonCount">0 / 1500</span><button class="btn solid" id="anonBtn" type="submit">Send anonymously</button></div>
+        <p id="anonStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </section>
 </main>
@@ -319,12 +347,10 @@ const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),easeOut=t=>1-Math.pow(1-t,3);
 const CARDS=[
  ['KrishiCompass','Founder','I started it so that notes, calculators and past questions would be free and in one place.','#f2e14c','#17150a','compass','assets/work-krishicompass.jpg'],
  ['Veterinary medicine','DVM, 65th batch, BAU','A first-year Doctor of Veterinary Medicine student at Bangladesh Agricultural University.','#e9e4da','#141311','rings','assets/work-study.jpg'],
- ['From Sherpur','Where it began','I grew up in Sherpur and went to Sherpur Govt. Victoria Academy.','#1f6b45','#eef5e8','field'],
  ['On campus','Mymensingh','I live in Fazlul Haque Hall at Bangladesh Agricultural University.','#222','#fff','photo'],
  ['Photography','Through my lens','I make photos and reels of nature, rural landscapes and the BAU campus.','#14204a','#e8ecff','stars'],
- ['Cybersecurity','Since 2017','It began in class 5 out of deep technical curiosity: wireless, Android and web security.','#0f2a1d','#d6ffe4','rings'],
+ ['Cybersecurity and Web','Since 2017, full stack','It began in class 5 out of deep technical curiosity: wireless, Android and web security. Today I also build lightweight web tools with clean, minimal interfaces.','#0f2a1d','#d6ffe4','rings'],
  ['Hardware','ESP32 and IoT','Li-Fi, dual-band Wi-Fi and Bluetooth firmware, and portable router setups.','#d9d4ca','#111','chess'],
- ['Web','Full stack','I build lightweight web tools with clean, minimal interfaces.','#3b2a6b','#f3edff','sun']
 ];
 const photo=new Image(),IM={};
 function art(c){
@@ -437,7 +463,7 @@ const hitAt=e=>[...hits].reverse().find(h=>e.clientX>h.x&&e.clientX<h.x+h.w&&e.c
 cv.addEventListener('pointermove',e=>{const h=hitAt(e);hov=h?h.i:null;cv.style.cursor=h?'pointer':'default'});
 cv.addEventListener('pointerleave',()=>hov=null);
 cv.addEventListener('click',e=>{const h=hitAt(e);if(!h)return;const c=CARDS[h.i];
-  openPanel({k:c[1],t:c[0],p:c[2],l:[],img:arts[h.i].toDataURL&&h.i!==3?arts[h.i].toDataURL():'assets/jayed.jpg',u:h.i?null:'https://krishicompass.eu.org',ul:'Visit KrishiCompass'})});
+  openPanel({k:c[1],t:c[0],p:c[2],l:[],img:arts[h.i].toDataURL&&CARDS[h.i][5]!=='photo'?arts[h.i].toDataURL():'assets/jayed.jpg',u:h.i?null:'https://krishicompass.eu.org',ul:'Visit KrishiCompass'})});
 
 function frame(now){
   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
@@ -503,6 +529,34 @@ const sIO=t=>.5-Math.cos(Math.PI*t)/2;
 /* start the intro only when the serif is ready, so the monogram never swaps fonts mid-draw */
 Promise.race([document.fonts.load('italic 64px "Instrument Serif"'),new Promise(r=>setTimeout(r,1600))])
   .catch(()=>{}).then(()=>{T0=performance.now();document.documentElement.classList.add('go')});
+</script>
+<script>
+/* anonymous message: posts only the message text to Web3Forms (free plan, 250 per month) */
+(function(){
+  const ACCESS_KEY='74b3ec27-8ee8-47e6-b202-68ff92479a4d';
+  const f=document.getElementById('anonForm');if(!f)return;
+  const box=document.getElementById('anonMsg'),cnt=document.getElementById('anonCount'),btn=document.getElementById('anonBtn'),out=document.getElementById('anonStatus');
+  const say=(t,c)=>{out.textContent=t;out.className=c||''};
+  box.addEventListener('input',()=>{cnt.textContent=box.value.length+' / 1500'});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const msg=box.value.trim();
+    if(msg.length<3){say('Please write a few words first.','err');return}
+    if(f.elements.website.value){say('Sent. Thank you!','ok');f.reset();return} /* honeypot: bots fill the hidden field */
+    if(ACCESS_KEY.indexOf('PASTE')===0){say('The message box is not connected yet.','err');return}
+    btn.disabled=true;btn.textContent='Sending...';say('');
+    let ok=false;
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',referrerPolicy:'no-referrer',
+        headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:ACCESS_KEY,subject:'New anonymous message',from_name:'Anonymous visitor',message:msg})});
+      const j=await r.json();ok=r.ok&&j.success;
+    }catch(_){}
+    if(ok){say('Sent. Thank you, I will read it.','ok');f.reset();cnt.textContent='0 / 1500'}
+    else say('Could not send right now. Please try again in a moment.','err');
+    setTimeout(()=>{btn.disabled=false;btn.textContent='Send anonymously'},ok?15000:1500); /* short cooldown against spam */
+  });
+})();
 </script>
 </body>
 </html>
