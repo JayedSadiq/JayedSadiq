@@ -621,14 +621,11 @@ const PHOTOS=[
  {src:'assets/photos/1.jpg',title:'BAU campus',place:'Mymensingh'},
  {src:'assets/photos/2.jpg',title:'Rural morning',place:'Sherpur'},
  {src:'assets/photos/3.jpg',title:'Green fields',place:'Bangladesh'},
- {src:'assets/photos/4.jpg',title:'Golden hour',place:'Mymensingh'},
- {src:'assets/photos/5.jpg',title:'Nature',place:'Bangladesh'},
- {src:'assets/photos/6.jpg',title:'Sky',place:'BAU'}
+ {src:'assets/photos/4.jpg',title:'Golden hour',place:'Mymensingh'}
 ];
-/* Memories: photo gallery. File gulo assets/memories/ folder e rakho */
+/* Memories: photo gallery. File gulo assets/memories/ folder e rakho (.jpg/.jpeg/.png/.webp; HEIC cholbe na) */
 const MEMORIES=[
- {src:'assets/memories/1.jpg',date:'2025',title:'First day at BAU',text:'The day everything started.'},
- {src:'assets/memories/2.jpg',date:'2025',title:'With friends',text:'Late night talks at the hall.'},
+ {src:'assets/memories/1.jpeg',date:'2025',title:'First day at BAU',text:'The day everything started.'},
  {src:'assets/memories/3.jpg',date:'2026',title:'Campus walk',text:'Evening under the trees.'}
 ];
 /* Blog: notun post hole ekta {...} block copy kore niche add koro. body te blank line dile notun paragraph hobe.
@@ -642,7 +639,7 @@ Leave a blank line to start a new paragraph. Bangla ও লেখা যাব�
   body:`Replace this with your real story.`}
 ];
 /* Cover photo: floating card er cover. Jekono ekta chobir path dao (khali '' = auto/default design) */
-const COVERS={Photography:'assets/photos/1.jpg',Memories:'assets/memories/1.jpg',Blog:''};
+const COVERS={Photography:'assets/photos/1.jpg',Memories:'assets/memories/1.jpeg',Blog:''};
 /* Music: page er nicher dike (contact section) scroll korle bajbe */
 const MUSIC_SRC='assets/music.mp3';   /* tomar music file; khali ('') rakhle music hobe na */
 const MUSIC_VOL=.5;                   /* 0 theke 1 */
@@ -713,4 +710,6 @@ setInterval(()=>{try{
  const it=(performance.now()-T0)/1000-START,q=reduce?1:ease(clamp((it-1.2)/4.5)),n=q*900|0,on=!muted&&!reduce&&n>1&&q<1&&prog<.08;
  if(pa){on?pa.play().catch(()=>{}):pa.pause()}
  else if(pg){const a=PEN[n]||PEN[0],o=PEN[Math.max(0,n-8)],s=on?Math.hypot(a.x-o.x,a.y-o.y):0,t=ac.currentTime;
-  pg.gain.setTargetAtTime(on?Math.min(.22,.04+s/160)*(.7+.3*Math.random()):0,t,.04);flt.frequency.setTargetAtTime(2200+s*30,t,.0
+  pg.gain.setTargetAtTime(on?Math.min(.22,.04+s/160)*(.7+.3*Math.random()):0,t,.04);flt.frequency.setTargetAtTime(2200+s*30,t,.05)}
+ /* music fades in near the bottom, out when you scroll back up */
+ if(mus){const g=want&&!muted?MUSIC_VOL:0;vol+=(g-vol)*.1;if(Math.abs(g-vol)<.01)vol=g;mus.volume=Math.min(
