@@ -712,4 +712,11 @@ setInterval(()=>{try{
  else if(pg){const a=PEN[n]||PEN[0],o=PEN[Math.max(0,n-8)],s=on?Math.hypot(a.x-o.x,a.y-o.y):0,t=ac.currentTime;
   pg.gain.setTargetAtTime(on?Math.min(.22,.04+s/160)*(.7+.3*Math.random()):0,t,.04);flt.frequency.setTargetAtTime(2200+s*30,t,.05)}
  /* music fades in near the bottom, out when you scroll back up */
- if(mus){const g=want&&!muted?MUSIC_VOL:0;vol+=(g-vol)*.1;if(Math.abs(g-vol)<.01)vol=g;mus.volume=Math.min(
+ if(mus){const g=want&&!muted?MUSIC_VOL:0;vol+=(g-vol)*.1;if(Math.abs(g-vol)<.01)vol=g;mus.volume=Math.min(1,Math.max(0,vol));
+  if(g&&mus.paused)mus.play().catch(()=>{});else if(!g&&!vol&&!mus.paused)mus.pause()}
+}catch(_){}},50);
+})();
+</script>
+</body>
+</html>
+
