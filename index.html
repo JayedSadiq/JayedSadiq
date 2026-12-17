@@ -178,6 +178,56 @@ body::after{display:none}
 #anonStatus.err{color:#ffc2dc}
 .anon .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== photography / memories / blog / sound ===== */
+.sub{color:var(--mute);max-width:56ch;margin:0}
+.mas{columns:3 260px;column-gap:14px}
+.mas figure{break-inside:avoid;margin:0 0 14px;position:relative;overflow:hidden;border-radius:3px;cursor:zoom-in;background:#151413}
+.mas img{width:100%;height:auto;display:block;transition:transform .6s,filter .4s;filter:grayscale(.1)}
+.mas figure:hover img{transform:scale(1.04);filter:none}
+.mas figcaption{position:absolute;inset:auto 0 0;padding:28px 14px 12px;font:italic 1.15rem/1.2 var(--serif);background:linear-gradient(transparent,#000c);opacity:0;transition:opacity .3s}
+.mas figcaption small{display:block;font:400 .72rem var(--sans);color:#bbb}
+.mas figure:hover figcaption,.mas figure:focus-visible figcaption{opacity:1}
+@media(hover:none){.mas figcaption{opacity:1}}
+.ph{min-height:200px;display:grid;place-items:center;text-align:center;padding:12px;color:var(--mute);font-size:.8rem;word-break:break-all}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:34px 26px}
+.mem figure{background:#efece6;color:#111;padding:12px 12px 16px;border-radius:2px;box-shadow:0 18px 40px -18px #000;transform:rotate(var(--r,0deg));transition:transform .3s;cursor:zoom-in}
+.mem figure:hover{transform:rotate(0) translateY(-6px) scale(1.02)}
+.mem img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#ddd}
+.mem .ph{aspect-ratio:1;background:#ddd;color:#777}
+.mem time{display:block;margin-top:12px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#777}
+.mem b{display:block;font:italic 400 1.35rem/1.15 var(--serif)}
+.mem p{font-size:.85rem;color:#444;margin-top:4px}
+#pd{margin:auto;height:auto;max-height:90dvh;width:min(720px,calc(100vw - 24px))}
+#pd img{width:100%;max-height:46vh;object-fit:cover;border-radius:8px;margin-bottom:18px}
+#pd img[hidden]{display:none}
+#pb p{font-size:1.05rem;line-height:1.75;margin-bottom:1.1em}
+#pd .dbar{margin-top:18px}
+#lb{margin:0;width:100vw;max-width:none;height:100dvh;padding:0;border:0;border-radius:0;background:rgba(0,0,0,.94);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;overflow:hidden}
+#lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:none}
+#lb img{max-width:92vw;max-height:80dvh;object-fit:contain;border-radius:2px}
+#lb p{margin:14px 0 0;color:#cfcdc8;text-align:center;font:italic 1.2rem/1.3 var(--serif);max-width:60ch;padding:0 16px}
+#lb button{position:absolute;background:none;border:1px solid #3a3835;color:var(--fg);width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+#lb button:hover{border-color:var(--pink)}
+#lb .x{top:16px;right:16px}#lb .pv{left:14px;top:50%}#lb .nx{right:14px;top:50%}
+#snd{position:fixed;z-index:30;right:clamp(10px,2vw,22px);top:50%;width:40px;height:40px;border-radius:50%;border:1px solid #3a3835;background:rgba(0,0,0,.5);color:var(--fg);font-size:1rem;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#snd:hover{border-color:var(--pink)}
+#snd.off{opacity:.55}
+#snd.wait{animation:pls 2s infinite}
+@keyframes pls{50%{box-shadow:0 0 0 8px #ece0a433}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#snd.wait{animation:none}}
+#lib{margin:0;width:100vw;max-width:none;height:100dvh;padding:clamp(18px,3vw,40px);border:0;border-radius:0;background:#0a0a0a;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+#lib[open]{display:block;animation:none}
+#lib [hidden]{display:none!important}
+#lib .lh{max-width:1180px;margin:clamp(30px,5vw,50px) auto 28px}
+#lib .lh h2{margin-bottom:10px}
+#lib .mas,#lib .mem,#lib .rows{max-width:1180px;margin-inline:auto}
+#lib ul{padding:0;margin-bottom:0}
+#lib li{margin:0}
+#lx{position:fixed;top:16px;right:16px;z-index:5}
+.hero{height:1000vh}
 </style>
 </head>
 <body>
@@ -301,6 +351,10 @@ body::after{display:none}
   <div class="dbar"><button class="btn" id="dc" type="button">Close</button><a class="btn solid" id="da" target="_blank" rel="noopener" hidden>Visit</a></div>
 </dialog>
 
+<dialog id="lib" aria-labelledby="lt"><button class="btn solid" id="lx" type="button">Close ✕</button><div class="lh"><h2 id="lt"></h2><p class="sub" id="ls"></p></div><div class="mas" id="gal"></div><div class="mem" id="mem"></div><ul class="rows" id="posts"></ul></dialog>
+<dialog id="pd" aria-labelledby="pt"><div class="k" id="pk"></div><h3 id="pt"></h3><img id="pi" hidden alt=""><div id="pb"></div><div class="dbar"><button class="btn" id="pclose" type="button">Close</button></div></dialog>
+<dialog id="lb" aria-label="Photo viewer"><button class="x" data-a="x" aria-label="Close">×</button><button class="pv" data-a="p" aria-label="Previous">‹</button><img id="lbi" alt=""><p id="lbc"></p><button class="nx" data-a="n" aria-label="Next">›</button></dialog>
+
 <script>
 const PROJECTS=[
  {t:"KrishiCompass",d:"An online portal for agricultural universities in Bangladesh, with study, student and farmer tools.",k:"Web platform",
@@ -347,8 +401,9 @@ const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),easeOut=t=>1-Math.pow(1-t,3);
 const CARDS=[
  ['KrishiCompass','Founder','I started it so that notes, calculators and past questions would be free and in one place.','#f2e14c','#17150a','compass','assets/work-krishicompass.jpg'],
  ['Veterinary medicine','DVM, 65th batch, BAU','A first-year Doctor of Veterinary Medicine student at Bangladesh Agricultural University.','#e9e4da','#141311','rings','assets/work-study.jpg'],
- ['On campus','Mymensingh','I live in Fazlul Haque Hall at Bangladesh Agricultural University.','#222','#fff','photo'],
  ['Photography','Through my lens','I make photos and reels of nature, rural landscapes and the BAU campus.','#14204a','#e8ecff','stars'],
+ ['Memories','Moments I keep','Small moments from campus, friends and travels.','#2b1d12','#ffe9c9','sun'],
+ ['Blog','Notes and stories','Writing about study, code and life.','#16222b','#dcefff','field'],
  ['Cybersecurity and Web','Since 2017, full stack','It began in class 5 out of deep technical curiosity: wireless, Android and web security. Today I also build lightweight web tools with clean, minimal interfaces.','#0f2a1d','#d6ffe4','rings'],
  ['Hardware','ESP32 and IoT','Li-Fi, dual-band Wi-Fi and Bluetooth firmware, and portable router setups.','#d9d4ca','#111','chess'],
 ];
@@ -462,7 +517,7 @@ $('#home').onclick=()=>go(0);
 const hitAt=e=>[...hits].reverse().find(h=>e.clientX>h.x&&e.clientX<h.x+h.w&&e.clientY>h.y&&e.clientY<h.y+h.h);
 cv.addEventListener('pointermove',e=>{const h=hitAt(e);hov=h?h.i:null;cv.style.cursor=h?'pointer':'default'});
 cv.addEventListener('pointerleave',()=>hov=null);
-cv.addEventListener('click',e=>{const h=hitAt(e);if(!h)return;const c=CARDS[h.i];
+cv.addEventListener('click',e=>{const h=hitAt(e);if(!h)return;const c=CARDS[h.i];if(window.openLib&&openLib(c[0]))return;
   openPanel({k:c[1],t:c[0],p:c[2],l:[],img:arts[h.i].toDataURL&&CARDS[h.i][5]!=='photo'?arts[h.i].toDataURL():'assets/jayed.jpg',u:h.i?null:'https://krishicompass.eu.org',ul:'Visit KrishiCompass'})});
 
 function frame(now){
@@ -558,5 +613,104 @@ Promise.race([document.fonts.load('italic 64px "Instrument Serif"'),new Promise(
   });
 })();
 </script>
-</body>
-</html>
+<script>
+(function(){
+/* ================= EDIT HERE ================= */
+/* Photography: tola chobi. File gulo assets/photos/ folder e rakho */
+const PHOTOS=[
+ {src:'assets/photos/1.jpg',title:'BAU campus',place:'Mymensingh'},
+ {src:'assets/photos/2.jpg',title:'Rural morning',place:'Sherpur'},
+ {src:'assets/photos/3.jpg',title:'Green fields',place:'Bangladesh'},
+ {src:'assets/photos/4.jpg',title:'Golden hour',place:'Mymensingh'},
+ {src:'assets/photos/5.jpg',title:'Nature',place:'Bangladesh'},
+ {src:'assets/photos/6.jpg',title:'Sky',place:'BAU'}
+];
+/* Memories: photo gallery. File gulo assets/memories/ folder e rakho */
+const MEMORIES=[
+ {src:'assets/memories/1.jpg',date:'2025',title:'First day at BAU',text:'The day everything started.'},
+ {src:'assets/memories/2.jpg',date:'2025',title:'With friends',text:'Late night talks at the hall.'},
+ {src:'assets/memories/3.jpg',date:'2026',title:'Campus walk',text:'Evening under the trees.'}
+];
+/* Blog: notun post hole ekta {...} block copy kore niche add koro. body te blank line dile notun paragraph hobe.
+   img (optional) = cover photo. url dile (body chhara) post new tab e link khulbe. */
+const POSTS=[
+ {title:'Hello, this is my first post',date:'2026-12-17',tag:'Life',excerpt:'A short note to begin the blog.',img:'',url:'',
+  body:`Write your first paragraph here.
+
+Leave a blank line to start a new paragraph. Bangla ও লেখা যাবে।`},
+ {title:'Why I built KrishiCompass',date:'2026-12-10',tag:'Tech',excerpt:'Notes, calculators and past questions in one place.',img:'',url:'',
+  body:`Replace this with your real story.`}
+];
+/* Cover photo: floating card er cover. Jekono ekta chobir path dao (khali '' = auto/default design) */
+const COVERS={Photography:'assets/photos/1.jpg',Memories:'assets/memories/1.jpg',Blog:''};
+/* Music: page er nicher dike (contact section) scroll korle bajbe */
+const MUSIC_SRC='assets/music.mp3';   /* tomar music file; khali ('') rakhle music hobe na */
+const MUSIC_VOL=.5;                   /* 0 theke 1 */
+const MUSIC_TRIGGER='#contact';       /* ei section dekha gele music shuru hobe */
+/* Signature sound: khali ('') rakhle built-in pen-scratch sound hobe. Nijer file dile: 'assets/pen.mp3' */
+const PEN_SRC='';
+/* ================= END EDIT ================= */
+
+const $$=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const soon=b=>b.append(el('p','sub','Coming soon.'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const rv=n=>{n.classList.add('rv');io.observe(n)};
+function pic(src,alt){const i=new Image();i.loading='lazy';i.decoding='async';i.alt=alt||'';i.src=src;i.onerror=()=>i.replaceWith(el('div','ph','Add photo: '+src));return i}
+
+/* lightbox */
+const lb=$$('lb'),lbi=$$('lbi'),lbc=$$('lbc');let L=[],k=0,sx=0;
+function show(n){k=(n+L.length)%L.length;lbi.src=L[k].src;lbi.alt=lbc.textContent=L[k].cap}
+function openLb(list,i){L=list;show(i);lb.showModal()}
+lb.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='x'||e.target===lb)lb.close();else if(a==='p')show(k-1);else if(a==='n')show(k+1)});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(k+(d<0?1:-1))},{passive:true});
+const hook=(f,list,i)=>{f.tabIndex=0;f.onclick=()=>openLb(list,i);f.onkeydown=e=>{if(e.key==='Enter')f.onclick()}};
+
+/* photography */
+const gal=$$('gal'),PL=PHOTOS.map(p=>({src:p.src,cap:[p.title,p.place].filter(Boolean).join(' · ')}));
+PHOTOS.forEach((p,i)=>{const f=el('figure'),c=el('figcaption',0,p.title||'');if(p.place)c.append(el('small',0,p.place));f.append(pic(p.src,p.title),c);hook(f,PL,i);gal.append(f);rv(f)});
+if(!PHOTOS.length)soon(gal);
+
+/* memories */
+const mem=$$('mem'),ML=MEMORIES.map(m=>({src:m.src,cap:[m.title,m.text].filter(Boolean).join(' - ')}));
+MEMORIES.forEach((m,i)=>{const f=el('figure');f.style.setProperty('--r',[-1.6,1.2,-.8,1.8][i%4]+'deg');f.append(pic(m.src,m.title),el('time',0,m.date||''),el('b',0,m.title||''));if(m.text)f.append(el('p',0,m.text));hook(f,ML,i);mem.append(f)});
+if(!MEMORIES.length)soon(mem);
+
+/* blog */
+const posts=$$('posts'),pd=$$('pd');
+POSTS.forEach(p=>{const li=el('li'),b=el('button');b.type='button';b.append(el('span','t',p.title),el('span','d',p.excerpt||''),el('span','k',p.date||p.tag||''));li.append(b);posts.append(li);rv(li);
+ b.onclick=()=>{if(p.url&&!p.body){window.open(p.url,'_blank','noopener');return}
+  $$('pk').textContent=[p.date,p.tag].filter(Boolean).join(' · ');$$('pt').textContent=p.title;
+  const im=$$('pi');im.hidden=!p.img;if(p.img){im.src=p.img;im.alt=p.title}
+  $$('pb').replaceChildren(...(p.body||'').split(/\n\s*\n/).map(t=>el('p',0,t.trim())));pd.showModal()}});
+if(!POSTS.length)soon(posts);
+$$('pclose').onclick=()=>pd.close();pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+
+/* floating cards -> library */
+const lib=$$('lib'),LIB={Photography:['gal','Nature, rural landscapes and the BAU campus, through my lens.'],Memories:['mem','Small moments worth keeping.'],Blog:['posts','Notes on study, code and life.']};
+window.openLib=t=>{const c=LIB[t];if(!c)return false;['gal','mem','posts'].forEach(i=>$$(i).hidden=i!==c[0]);$$('lt').textContent=t;$$('ls').textContent=c[1];lib.scrollTop=0;lib.showModal();return true};
+$$('lx').onclick=()=>lib.close();
+for(const t in COVERS){const u=COVERS[t],c=CARDS.find(x=>x[0]===t);if(!u||!c)continue;c[6]=u;const i=new Image();i.onload=()=>{IM[u]=i;build()};i.src=u}
+/* sound: signature pen + bottom-scroll music */
+const sb=$$('snd')||document.createElement('button'),AC=window.AudioContext||window.webkitAudioContext;
+let ac,pg,flt,pa,mus,muted=false,want=false,vol=0;
+if(PEN_SRC){pa=new Audio(PEN_SRC);pa.loop=true}
+else if(AC){try{ac=new AC();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const n=ac.createBufferSource();n.buffer=b;n.loop=true;flt=ac.createBiquadFilter();flt.type='bandpass';flt.Q.value=.8;
+ pg=ac.createGain();pg.gain.value=0;n.connect(flt);flt.connect(pg);pg.connect(ac.destination);n.start()}catch(_){ac=null}}
+if(MUSIC_SRC){mus=new Audio(MUSIC_SRC);mus.loop=true;mus.volume=0;mus.preload='none'}
+const tr=document.querySelector(MUSIC_TRIGGER);
+if(tr)new IntersectionObserver(e=>{want=e[0].isIntersecting},{rootMargin:'0px 0px -40% 0px'}).observe(tr);
+sb.onclick=()=>{muted=!muted;sb.textContent=muted?'🔇':'🔊';sb.classList.toggle('off',muted);if(!muted&&ac)ac.resume()};
+const ev=['pointerup','keydown','touchend','click'];
+const un=()=>{(ac?ac.resume():Promise.resolve()).then(()=>{if(!ac||ac.state==='running'){sb.classList.remove('wait');ev.forEach(t=>removeEventListener(t,un))}}).catch(()=>{})};
+ev.forEach(t=>addEventListener(t,un,{passive:true}));
+setInterval(()=>{try{
+ if(ac&&ac.state==='running')sb.classList.remove('wait');
+ /* pen sound only while the hero signature is being drawn */
+ const it=(performance.now()-T0)/1000-START,q=reduce?1:ease(clamp((it-1.2)/4.5)),n=q*900|0,on=!muted&&!reduce&&n>1&&q<1&&prog<.08;
+ if(pa){on?pa.play().catch(()=>{}):pa.pause()}
+ else if(pg){const a=PEN[n]||PEN[0],o=PEN[Math.max(0,n-8)],s=on?Math.hypot(a.x-o.x,a.y-o.y):0,t=ac.currentTime;
+  pg.gain.setTargetAtTime(on?Math.min(.22,.04+s/160)*(.7+.3*Math.random()):0,t,.04);flt.frequency.setTargetAtTime(2200+s*30,t,.0
