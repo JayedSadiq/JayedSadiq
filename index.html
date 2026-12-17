@@ -228,6 +228,10 @@ body::after{display:none}
 #lib li{margin:0}
 #lx{position:fixed;top:16px;right:16px;z-index:5}
 .hero{height:1000vh}
+#gate{position:fixed;inset:0;z-index:62;display:grid;place-items:center;align-content:center;gap:16px;text-align:center;background:#0a0a0a;padding:20px}
+#gate div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#gate p{color:var(--mute);font-size:.8rem}
+html.go #gate,html.nogate #gate{display:none}
 </style>
 </head>
 <body>
@@ -237,6 +241,9 @@ body::after{display:none}
 <mask id="ms" maskUnits="userSpaceOnUse" x="-300" y="-400" width="1400" height="1400"><path class="wp" d="M440 503 L435 532 L435 562 L432 591 L418 617 L392 630 L364 640 L335 644 L305 643 L276 638 L248 628 L222 613 L200 594 L181 570 L169 543 L162 515 L157 485 L157 456 L167 428 L184 404 L205 382 L228 364 L252 346 L276 329 L301 312 L324 294 L346 274 L365 251 L379 225 L385 196 L381 167 L375 138 L365 110 L350 84 L330 62 L307 44 L281 30 L252 21 L223 17 L193 16 L164 18 L134 24 L106 34 L81 48 L70 76 L66 105 L63 135 L59 164"/></mask></defs>
 <g transform="scale(1,-1)"><g mask="url(#mj)"><path d="M-74 -233Q-81 -224 -80 -215L-79 -209Q-24 -191 12 -154Q48 -117 72 -53Q97 11 115 109L190 512Q196 544 198 567Q201 590 201 604Q201 612 189 618Q177 624 162 628Q147 631 138 631Q136 631 136 636Q136 650 144 658Q152 658 172 656Q191 655 214 654Q236 652 252 652Q263 652 285 654Q307 655 328 656Q350 658 358 658V655Q358 631 351 631Q346 631 334 627Q321 623 310 618Q298 613 296 608Q288 589 282 566Q275 543 270 515L195 116Q185 59 164 0Q142 -59 109 -110Q76 -161 30 -194Q-15 -228 -74 -233Z"/></g><g transform="translate(312 0)"><g mask="url(#ms)"><path d="M200 -6Q146 -6 41 18Q43 50 44 70Q45 91 45 99Q45 136 44 156Q43 175 43 176Q43 183 62 183Q70 183 81 175Q81 154 86 133Q90 112 103 88Q115 64 142 50Q170 35 209 35Q245 35 276 52Q308 68 328 99Q347 130 347 172Q347 202 323 230Q299 259 265 283Q248 294 231 306Q214 318 197 331Q163 355 138 388Q114 421 114 458Q114 518 144 565Q174 612 225 639Q276 666 338 666Q363 666 405 655Q425 650 441 646Q457 643 467 642Q465 628 462 604Q460 581 457 556Q454 532 452 515Q450 498 450 497Q448 492 445 492Q430 492 422 498Q420 500 420 510Q420 542 406 568Q392 593 369 608Q346 623 319 623Q262 623 227 588Q192 554 192 502Q192 449 241 410Q269 388 306 363Q344 338 373 314Q393 297 413 266Q433 234 433 199Q433 169 418 134Q404 99 375 67Q346 35 302 14Q259 -6 200 -6Z"/></g></g>
 <circle class="tip" r="26" cx="0" cy="0"/></g></svg></div>
+
+<script>window.__GATE=true;window.__enter=new Promise(function(r){window.__go=r});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-enter]');if(b){window.__quiet=b.dataset.enter==='0';window.__go()}});if(!window.__GATE)document.documentElement.classList.add('nogate'),window.__go()</script>
+<div id="gate"><div><button class="btn solid" data-enter="1" type="button">Enter with sound ♪</button><button class="btn" data-enter="0" type="button">Enter silently</button></div><p>Sound on · headphones recommended</p></div>
 
 <header>
   <a class="mark" href="#top" aria-label="Jayed Sadiq, back to top"><svg viewBox="-95 -690 890 940" aria-hidden="true"><g transform="scale(1,-1)"><path d="M-74 -233Q-81 -224 -80 -215L-79 -209Q-24 -191 12 -154Q48 -117 72 -53Q97 11 115 109L190 512Q196 544 198 567Q201 590 201 604Q201 612 189 618Q177 624 162 628Q147 631 138 631Q136 631 136 636Q136 650 144 658Q152 658 172 656Q191 655 214 654Q236 652 252 652Q263 652 285 654Q307 655 328 656Q350 658 358 658V655Q358 631 351 631Q346 631 334 627Q321 623 310 618Q298 613 296 608Q288 589 282 566Q275 543 270 515L195 116Q185 59 164 0Q142 -59 109 -110Q76 -161 30 -194Q-15 -228 -74 -233Z"/><path transform="translate(312 0)" d="M200 -6Q146 -6 41 18Q43 50 44 70Q45 91 45 99Q45 136 44 156Q43 175 43 176Q43 183 62 183Q70 183 81 175Q81 154 86 133Q90 112 103 88Q115 64 142 50Q170 35 209 35Q245 35 276 52Q308 68 328 99Q347 130 347 172Q347 202 323 230Q299 259 265 283Q248 294 231 306Q214 318 197 331Q163 355 138 388Q114 421 114 458Q114 518 144 565Q174 612 225 639Q276 666 338 666Q363 666 405 655Q425 650 441 646Q457 643 467 642Q465 628 462 604Q460 581 457 556Q454 532 452 515Q450 498 450 497Q448 492 445 492Q430 492 422 498Q420 500 420 510Q420 542 406 568Q392 593 369 608Q346 623 319 623Q262 623 227 588Q192 554 192 502Q192 449 241 410Q269 388 306 363Q344 338 373 314Q393 297 413 266Q433 234 433 199Q433 169 418 134Q404 99 375 67Q346 35 302 14Q259 -6 200 -6Z"/></g></svg></a>
@@ -583,7 +590,7 @@ const sIO=t=>.5-Math.cos(Math.PI*t)/2;
 })();
 /* start the intro only when the serif is ready, so the monogram never swaps fonts mid-draw */
 Promise.race([document.fonts.load('italic 64px "Instrument Serif"'),new Promise(r=>setTimeout(r,1600))])
-  .catch(()=>{}).then(()=>{T0=performance.now();document.documentElement.classList.add('go')});
+  .catch(()=>{}).then(()=>window.__enter).then(()=>{T0=performance.now();document.documentElement.classList.add('go')});
 </script>
 <script>
 /* anonymous message: posts only the message text to Web3Forms (free plan, 250 per month) */
@@ -640,18 +647,17 @@ Leave a blank line to start a new paragraph. Bangla ও লেখা যাব�
 ];
 /* Cover photo: floating card er cover. Jekono ekta chobir path dao (khali '' = auto/default design) */
 const COVERS={Photography:'assets/photos/1.jpg',Memories:'assets/memories/1.jpeg',Blog:''};
-/* Music: page er nicher dike (contact section) scroll korle bajbe */
+/* Music: page scroll korle bajbe */
 const MUSIC_SRC='assets/music.mp3';   /* tomar music file; khali ('') rakhle music hobe na */
 const MUSIC_VOL=.5;                   /* 0 theke 1 */
-const MUSIC_TRIGGER='#contact';       /* ei section dekha gele music shuru hobe */
+const MUSIC_START=120;               /* koto px scroll korle music shuru hobe (ekdom shurute chaile 20) */
 /* Signature sound: khali ('') rakhle built-in pen-scratch sound hobe. Nijer file dile: 'assets/pen.mp3' */
 const PEN_SRC='';
 /* ================= END EDIT ================= */
 
 const $$=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const soon=b=>b.append(el('p','sub','Coming soon.'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-const rv=n=>{n.classList.add('rv');io.observe(n)};
+const rv=()=>{};
 function pic(src,alt){const i=new Image();i.loading='lazy';i.decoding='async';i.alt=alt||'';i.src=src;i.onerror=()=>i.replaceWith(el('div','ph','Add photo: '+src));return i}
 
 /* lightbox */
@@ -691,16 +697,18 @@ $$('lx').onclick=()=>lib.close();
 for(const t in COVERS){const u=COVERS[t],c=CARDS.find(x=>x[0]===t);if(!u||!c)continue;c[6]=u;const i=new Image();i.onload=()=>{IM[u]=i;build()};i.src=u}
 /* sound: signature pen + bottom-scroll music */
 const sb=$$('snd')||document.createElement('button'),AC=window.AudioContext||window.webkitAudioContext;
-let ac,pg,flt,pa,mus,muted=false,want=false,vol=0;
+let ac,pg,flt,pa,mus,busy=false,muted=false,want=false,vol=0;
 if(PEN_SRC){pa=new Audio(PEN_SRC);pa.loop=true}
 else if(AC){try{ac=new AC();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);
  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const n=ac.createBufferSource();n.buffer=b;n.loop=true;flt=ac.createBiquadFilter();flt.type='bandpass';flt.Q.value=.8;
  pg=ac.createGain();pg.gain.value=0;n.connect(flt);flt.connect(pg);pg.connect(ac.destination);n.start()}catch(_){ac=null}}
 if(MUSIC_SRC){mus=new Audio(MUSIC_SRC);mus.loop=true;mus.volume=0;mus.preload='none'}
-const tr=document.querySelector(MUSIC_TRIGGER);
-if(tr)new IntersectionObserver(e=>{want=e[0].isIntersecting},{rootMargin:'0px 0px -40% 0px'}).observe(tr);
+addEventListener('scroll',()=>{want=scrollY>MUSIC_START},{passive:true});
 sb.onclick=()=>{muted=!muted;sb.textContent=muted?'🔇':'🔊';sb.classList.toggle('off',muted);if(!muted&&ac)ac.resume()};
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-enter]')))return;
+ muted=!!window.__quiet;if(muted)return;if(ac)ac.resume();
+ if(mus){busy=true;mus.muted=true;mus.play().then(()=>{mus.pause();mus.muted=false;busy=false}).catch(()=>{mus.muted=false;busy=false})}});
 const ev=['pointerup','keydown','touchend','click'];
 const un=()=>{(ac?ac.resume():Promise.resolve()).then(()=>{if(!ac||ac.state==='running'){sb.classList.remove('wait');ev.forEach(t=>removeEventListener(t,un))}}).catch(()=>{})};
 ev.forEach(t=>addEventListener(t,un,{passive:true}));
@@ -713,7 +721,7 @@ setInterval(()=>{try{
   pg.gain.setTargetAtTime(on?Math.min(.22,.04+s/160)*(.7+.3*Math.random()):0,t,.04);flt.frequency.setTargetAtTime(2200+s*30,t,.05)}
  /* music fades in near the bottom, out when you scroll back up */
  if(mus){const g=want&&!muted?MUSIC_VOL:0;vol+=(g-vol)*.1;if(Math.abs(g-vol)<.01)vol=g;mus.volume=Math.min(1,Math.max(0,vol));
-  if(g&&mus.paused)mus.play().catch(()=>{});else if(!g&&!vol&&!mus.paused)mus.pause()}
+  if(busy){}else if(g&&mus.paused)mus.play().catch(()=>{});else if(!g&&!vol&&!mus.paused)mus.pause()}
 }catch(_){}},50);
 })();
 </script>
