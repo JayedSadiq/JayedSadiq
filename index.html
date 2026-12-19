@@ -223,7 +223,15 @@ body::after{display:none}
 #lib [hidden]{display:none!important}
 #lib .lh{max-width:1180px;margin:clamp(30px,5vw,50px) auto 28px}
 #lib .lh h2{margin-bottom:10px}
-#lib .mas,#lib .mem,#lib .rows{max-width:1180px;margin-inline:auto}
+#lib .mas,#lib .mem,#lib .rows,#lib .vids{max-width:1180px;margin-inline:auto}
+#lib .ls{max-width:1180px;margin:34px auto 16px;font:italic 400 clamp(1.6rem,3vw,2.2rem)/1.1 var(--serif)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px 16px}
+.vids figure{margin:0}
+.vids video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:3px}
+.vids .vl{display:grid;place-items:center;aspect-ratio:16/9;border:1px solid #3a3835;border-radius:3px;background:#151413;color:var(--fg);text-decoration:none;font-size:.95rem}
+.vids .vl:hover{border-color:var(--pink)}
+.vids figcaption{margin-top:8px;font:italic 1.15rem/1.2 var(--serif)}
+.vids figcaption small{display:block;font:400 .72rem var(--sans);color:var(--mute)}
 #lib ul{padding:0;margin-bottom:0}
 #lib li{margin:0}
 #lx{position:fixed;top:16px;right:16px;z-index:5}
@@ -351,7 +359,7 @@ body::after{display:none}
   <div class="dbar"><button class="btn" id="dc" type="button">Close</button><a class="btn solid" id="da" target="_blank" rel="noopener" hidden>Visit</a></div>
 </dialog>
 
-<dialog id="lib" aria-labelledby="lt"><button class="btn solid" id="lx" type="button">Close ✕</button><div class="lh"><h2 id="lt"></h2><p class="sub" id="ls"></p></div><div class="mas" id="gal"></div><div class="mem" id="mem"></div><ul class="rows" id="posts"></ul></dialog>
+<dialog id="lib" aria-labelledby="lt"><button class="btn solid" id="lx" type="button">Close ✕</button><div class="lh"><h2 id="lt"></h2><p class="sub" id="ls"></p></div><h3 class="ls" id="h-gal" hidden>Photography</h3><div class="mas" id="gal"></div><div class="mem" id="mem"></div><h3 class="ls" id="h-vid" hidden>Videography</h3><div class="vids" id="vid" hidden></div><h3 class="ls" id="h-posts" hidden>Blog</h3><ul class="rows" id="posts"></ul></dialog>
 <dialog id="pd" aria-labelledby="pt"><div class="k" id="pk"></div><h3 id="pt"></h3><img id="pi" hidden alt=""><div id="pb"></div><div class="dbar"><button class="btn" id="pclose" type="button">Close</button></div></dialog>
 <dialog id="lb" aria-label="Photo viewer"><button class="x" data-a="x" aria-label="Close">×</button><button class="pv" data-a="p" aria-label="Previous">‹</button><img id="lbi" alt=""><p id="lbc"></p><button class="nx" data-a="n" aria-label="Next">›</button></dialog>
 
@@ -401,11 +409,9 @@ const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),easeOut=t=>1-Math.pow(1-t,3);
 const CARDS=[
  ['KrishiCompass','Founder','I started it so that notes, calculators and past questions would be free and in one place.','#f2e14c','#17150a','compass','assets/work-krishicompass.jpg'],
  ['Veterinary medicine','DVM, 65th batch, BAU','A first-year Doctor of Veterinary Medicine student at Bangladesh Agricultural University.','#e9e4da','#141311','rings','assets/work-study.jpg'],
- ['Photography','Through my lens','I make photos and reels of nature, rural landscapes and the BAU campus.','#14204a','#e8ecff','stars'],
+ ['Photography, Blog and Videography','Photos, videos and stories','I make photos and reels of nature, rural landscapes and the BAU campus, shoot videos, and write notes and stories about study, code and life.','#14204a','#e8ecff','stars'],
  ['Memories','Moments I keep','Small moments from campus, friends and travels.','#2b1d12','#ffe9c9','sun'],
- ['Blog','Notes and stories','Writing about study, code and life.','#16222b','#dcefff','field'],
- ['Cybersecurity and Web','Since 2017, full stack','It began in class 5 out of deep technical curiosity: wireless, Android and web security. Today I also build lightweight web tools with clean, minimal interfaces.','#0f2a1d','#d6ffe4','rings'],
- ['Hardware','ESP32 and IoT','Li-Fi, dual-band Wi-Fi and Bluetooth firmware, and portable router setups.','#d9d4ca','#111','chess'],
+ ['Cybersecurity, Web and Hardware','Since 2017, full stack, ESP32 and IoT','It began in class 5 out of deep technical curiosity: wireless, Android and web security. Today I also build lightweight web tools with clean, minimal interfaces, and write ESP32 firmware: Li-Fi, dual-band Wi-Fi and Bluetooth, plus portable router setups.','#0f2a1d','#d6ffe4','rings'],
 ];
 const photo=new Image(),IM={};
 function art(c){
@@ -426,7 +432,7 @@ function art(c){
   if(im2){const k=Math.max(800/im2.width,560/im2.height),w=im2.width*k,h=im2.height*k;g.drawImage(im2,(800-w)/2,(560-h)/2,w,h);const f=g.createLinearGradient(0,280,0,560);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,'rgba(0,0,0,.78)');g.fillStyle=f;g.fillRect(0,280,800,280)}
   const tc=im2?'#fff':fg;g.globalAlpha=.22;g.strokeStyle=tc;g.lineWidth=1;g.strokeRect(18.5,18.5,763,523);g.globalAlpha=1;
   g.fillStyle=tc;g.font='500 20px "Hanken Grotesk",sans-serif';g.letterSpacing='1px';g.fillText(String(CARDS.indexOf(c)+1).padStart(3,'0'),42,60);
-  g.font='italic 80px "Instrument Serif",serif';g.letterSpacing='-1px';g.fillText(t,40,484,720);
+  let fs=80;g.font=`italic ${fs}px "Instrument Serif",serif`;g.letterSpacing='-1px';while(fs>40&&g.measureText(t).width>720){fs-=2;g.font=`italic ${fs}px "Instrument Serif",serif`}g.fillText(t,40,484,720);
   g.font='500 24px "Hanken Grotesk",sans-serif';g.letterSpacing='0px';g.fillText(s,42,526);
   return a;
 }
@@ -638,8 +644,12 @@ Leave a blank line to start a new paragraph. Bangla ও লেখা যাব�
  {title:'Why I built KrishiCompass',date:'2026-12-10',tag:'Tech',excerpt:'Notes, calculators and past questions in one place.',img:'',url:'',
   body:`Replace this with your real story.`}
 ];
+/* Videography: video gulo assets/videos/ folder e rakho (.mp4). Ekta {...} block = ekta video.
+   src = video file (page er moddhei cholbe), url = YouTube/Facebook er link (new tab e khulbe), poster (optional) = thumbnail chobi.
+   Example: {src:'assets/videos/1.mp4',title:'Campus reel',place:'BAU',poster:''},  ba  {url:'https://youtube.com/...',title:'My video'} */
+const VIDEOS=[];
 /* Cover photo: floating card er cover. Jekono ekta chobir path dao (khali '' = auto/default design) */
-const COVERS={Photography:'',Memories:'',Blog:''};
+const COVERS={'Photography, Blog and Videography':'',Memories:''};
 /* Music: page scroll korle bajbe */
 const MUSIC_SRC='assets/music.mp3';   /* tomar music file; khali ('') rakhle music hobe na */
 const MUSIC_VOL=.5;                   /* 0 theke 1 */
@@ -673,6 +683,14 @@ const mem=$$('mem'),ML=MEMORIES.map(m=>({src:m.src,cap:[m.title,m.text].filter(B
 MEMORIES.forEach((m,i)=>{const f=el('figure');f.style.setProperty('--r',[-1.6,1.2,-.8,1.8][i%4]+'deg');f.append(pic(m.src,m.title),el('time',0,m.date||''),el('b',0,m.title||''));if(m.text)f.append(el('p',0,m.text));hook(f,ML,i);mem.append(f)});
 if(!MEMORIES.length)soon(mem);
 
+/* videography */
+const vid=$$('vid');
+VIDEOS.forEach(v=>{const f=el('figure'),c=el('figcaption',0,v.title||'');if(v.place)c.append(el('small',0,v.place));
+ if(v.src){const m=document.createElement('video');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=v.src;if(v.poster)m.poster=v.poster;f.append(m)}
+ else if(v.url){const a=el('a','vl','▶ Watch video');a.href=v.url;a.target='_blank';a.rel='noopener';f.append(a)}
+ f.append(c);vid.append(f)});
+if(!VIDEOS.length)soon(vid);
+
 /* blog */
 const posts=$$('posts'),pd=$$('pd');
 POSTS.forEach(p=>{const li=el('li'),b=el('button');b.type='button';b.append(el('span','t',p.title),el('span','d',p.excerpt||''),el('span','k',p.date||p.tag||''));li.append(b);posts.append(li);rv(li);
@@ -684,8 +702,8 @@ if(!POSTS.length)soon(posts);
 $$('pclose').onclick=()=>pd.close();pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
 
 /* floating cards -> library */
-const lib=$$('lib'),LIB={Photography:['gal','Nature, rural landscapes and the BAU campus, through my lens.'],Memories:['mem','Small moments worth keeping.'],Blog:['posts','Notes on study, code and life.']};
-window.openLib=t=>{const c=LIB[t];if(!c)return false;['gal','mem','posts'].forEach(i=>$$(i).hidden=i!==c[0]);$$('lt').textContent=t;$$('ls').textContent=c[1];lib.scrollTop=0;lib.showModal();return true};
+const lib=$$('lib'),LIB={'Photography, Blog and Videography':[['gal','vid','posts'],'Nature, rural landscapes and the BAU campus through my lens, plus notes on study, code and life.'],Memories:[['mem'],'Small moments worth keeping.']};
+window.openLib=t=>{const c=LIB[t];if(!c)return false;['gal','vid','mem','posts'].forEach(i=>$$(i).hidden=!c[0].includes(i));['gal','vid','posts'].forEach(i=>$$('h-'+i).hidden=c[0].length<2||!c[0].includes(i));$$('lt').textContent=t;$$('ls').textContent=c[1];lib.scrollTop=0;lib.showModal();return true};
 $$('lx').onclick=()=>lib.close();
 for(const t in COVERS){const u=COVERS[t],c=CARDS.find(x=>x[0]===t);if(!u||!c)continue;c[6]=u;const i=new Image();i.onload=()=>{IM[u]=i;build()};i.src=u}
 /* sound: signature pen + bottom-scroll music */
